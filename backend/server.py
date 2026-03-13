@@ -200,6 +200,55 @@ async def get_status_checks():
     
     return status_checks
 
+@api_router.post("/demo-bookings")
+async def create_demo_booking(booking_data: DemoBookingCreate):
+    """Create a new demo booking request and send email notification"""
+    try:
+        # Create booking object
+        booking = DemoBooking(**booking_data.model_dump())
+        
+        # Convert to dict and serialize datetime to ISO string for MongoDB
+        doc = booking.model_dump()
+        doc['createdAt'] = doc['createdAt'].isoformat()
+        
+        # Save to database
+        await db.demo_bookings.insert_one(doc)
+        
+        # Send email notification (non-blocking)
+        email_sent = await send_demo_booking_email(booking)
+        
+        return {
+            "success": True,
+            "message": "Demo booking request submitted successfully! Our team will contact you within 24 hours.",
+            "bookingId": booking.id,
+            "timestamp": booking.createdAt,
+            "emailSent": email_sent
+        }
+    except Exception as e:
+        logger.error(f"Error creating demo booking: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to create demo booking: {str(e)}")
+
+@api_router.get("/demo-bookings")
+async def get_demo_bookings(limit: int = 100):
+    """Get all demo bookings (for admin use)"""
+    try:
+        # Exclude MongoDB's _id field from the query results
+        bookings = await db.demo_bookings.find({}, {"_id": 0}).sort("createdAt", -1).to_list(limit)
+        
+        # Convert ISO string timestamps back to datetime objects
+        for booking in bookings:
+            if isinstance(booking['createdAt'], str):
+                booking['createdAt'] = datetime.fromisoformat(booking['createdAt'])
+        
+        return {
+            "success": True,
+            "count": len(bookings),
+            "bookings": bookings
+        }
+    except Exception as e:
+        logger.error(f"Error fetching demo bookings: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to fetch demo bookings: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 

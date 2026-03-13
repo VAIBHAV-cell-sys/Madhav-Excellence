@@ -40,6 +40,137 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class DemoBookingCreate(BaseModel):
+    studentName: str
+    grade: str
+    curriculum: str
+    subject: str
+    parentName: str
+    phone: str
+    email: EmailStr
+
+class DemoBooking(BaseModel):
+    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    studentName: str
+    grade: str
+    curriculum: str
+    subject: str
+    parentName: str
+    phone: str
+    email: str
+    status: str = "pending"
+    createdAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+# Email sending function
+async def send_demo_booking_email(booking: DemoBooking):
+    """Send email notification for new demo booking"""
+    try:
+        gmail_user = os.environ.get('GMAIL_USER')
+        gmail_app_password = os.environ.get('GMAIL_APP_PASSWORD')
+        
+        if not gmail_user or not gmail_app_password:
+            logger.warning("Gmail credentials not configured. Skipping email notification.")
+            return False
+        
+        # Create message
+        msg = MIMEMultipart('alternative')
+        msg['Subject'] = f'New Demo Class Booking - {booking.studentName}'
+        msg['From'] = gmail_user
+        msg['To'] = 'geeksokgeeks@gmail.com'
+        
+        # HTML email body
+        html = f"""
+        <html>
+          <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
+              <h2 style="color: #1e3a8a; border-bottom: 3px solid #f97316; padding-bottom: 10px;">
+                🎓 New Demo Class Booking Request
+              </h2>
+              
+              <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="color: #1e3a8a; margin-top: 0;">Student Information</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold; width: 40%;">Student Name:</td>
+                    <td style="padding: 8px;">{booking.studentName}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold;">Grade:</td>
+                    <td style="padding: 8px;">{booking.grade}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold;">Curriculum:</td>
+                    <td style="padding: 8px;">{booking.curriculum}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold;">Subject:</td>
+                    <td style="padding: 8px;">{booking.subject}</td>
+                  </tr>
+                </table>
+              </div>
+              
+              <div style="background-color: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="color: #1e3a8a; margin-top: 0;">Parent/Guardian Information</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold; width: 40%;">Name:</td>
+                    <td style="padding: 8px;">{booking.parentName}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold;">Phone:</td>
+                    <td style="padding: 8px;"><a href="tel:{booking.phone}">{booking.phone}</a></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px; font-weight: bold;">Email:</td>
+                    <td style="padding: 8px;"><a href="mailto:{booking.email}">{booking.email}</a></td>
+                  </tr>
+                </table>
+              </div>
+              
+              <div style="background-color: #e7f3ff; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <p style="margin: 0; color: #1e3a8a;">
+                  <strong>📅 Booking Time:</strong> {booking.createdAt.strftime('%B %d, %Y at %I:%M %p')}
+                </p>
+                <p style="margin: 10px 0 0 0; color: #1e3a8a;">
+                  <strong>🆔 Booking ID:</strong> {booking.id}
+                </p>
+              </div>
+              
+              <div style="background-color: #d4edda; padding: 15px; border-radius: 8px; margin: 20px 0; text-align: center;">
+                <p style="margin: 0; color: #155724; font-weight: bold;">
+                  ⚡ Action Required: Please contact the parent within 24 hours!
+                </p>
+              </div>
+              
+              <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
+              
+              <p style="color: #666; font-size: 12px; text-align: center;">
+                This is an automated notification from Madhav Excellence website.<br>
+                © {datetime.now().year} Madhav Excellence - Where Knowledge Meets Excellence
+              </p>
+            </div>
+          </body>
+        </html>
+        """
+        
+        part = MIMEText(html, 'html')
+        msg.attach(part)
+        
+        # Send email
+        with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp_server:
+            smtp_server.login(gmail_user, gmail_app_password)
+            smtp_server.sendmail(gmail_user, 'geeksokgeeks@gmail.com', msg.as_string())
+        
+        logger.info(f"Demo booking email sent successfully for {booking.studentName}")
+        return True
+        
+    except Exception as e:
+        logger.error(f"Failed to send demo booking email: {str(e)}")
+        return False
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():

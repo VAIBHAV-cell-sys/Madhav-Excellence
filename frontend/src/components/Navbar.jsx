@@ -34,11 +34,14 @@ const Navbar = ({ onBookDemo }) => {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex items-center space-x-3 cursor-pointer" onClick={() => scrollToSection('hero')}>
-            <img
-              src="https://customer-assets.emergentagent.com/job_madhav-excellence/artifacts/kqbddvzo_Screenshot%202026-02-24%20at%2012.11.15%E2%80%AFPM.png"
-              alt="Madhav Excellence"
-              className="h-12 w-12 object-contain"
-            />
+            <div className="relative h-14 w-14 rounded-full bg-white border-4 border-[#1e3a8a] shadow-md flex items-center justify-center p-1">
+              <div className="absolute inset-1 rounded-full border-2 border-[#1e3a8a]"></div>
+              <img
+                src="https://customer-assets.emergentagent.com/job_madhav-excellence/artifacts/kqbddvzo_Screenshot%202026-02-24%20at%2012.11.15%E2%80%AFPM.png"
+                alt="Madhav Excellence"
+                className="h-10 w-10 object-contain relative z-10"
+              />
+            </div>
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-[#1e3a8a]">Madhav Excellence</h1>
               <p className="text-xs text-gray-600">Where Knowledge Meets Excellence</p>

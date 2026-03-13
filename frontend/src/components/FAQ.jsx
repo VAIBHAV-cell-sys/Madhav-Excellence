@@ -49,13 +49,18 @@ const FAQ = () => {
             Our team is here to help you. Contact us anytime!
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 text-sm">
-            <a href="mailto:info@madhavexcellence.com" className="text-[#f97316] font-semibold hover:underline">
-              info@madhavexcellence.com
+            <a href="mailto:geeksokgeeks@gmail.com" className="text-[#f97316] font-semibold hover:underline">
+              geeksokgeeks@gmail.com
             </a>
             <span className="hidden sm:inline text-gray-400">|</span>
-            <a href="tel:+1234567890" className="text-[#f97316] font-semibold hover:underline">
-              +1 (234) 567-890
-            </a>
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+              <a href="tel:+919275545964" className="text-[#f97316] font-semibold hover:underline">
+                +91 92755 45964
+              </a>
+              <a href="tel:+918607448088" className="text-[#f97316] font-semibold hover:underline">
+                +91 86074 48088
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -11,11 +11,14 @@ const Footer = () => {
           {/* About Section */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <img
-                src="https://customer-assets.emergentagent.com/job_madhav-excellence/artifacts/kqbddvzo_Screenshot%202026-02-24%20at%2012.11.15%E2%80%AFPM.png"
-                alt="Madhav Excellence"
-                className="h-12 w-12 object-contain bg-white rounded-full p-1"
-              />
+              <div className="relative h-14 w-14 rounded-full bg-white border-4 border-[#f97316] shadow-md flex items-center justify-center p-1 flex-shrink-0">
+                <div className="absolute inset-1 rounded-full border-2 border-[#f97316]"></div>
+                <img
+                  src="https://customer-assets.emergentagent.com/job_madhav-excellence/artifacts/kqbddvzo_Screenshot%202026-02-24%20at%2012.11.15%E2%80%AFPM.png"
+                  alt="Madhav Excellence"
+                  className="h-10 w-10 object-contain relative z-10"
+                />
+              </div>
               <div>
                 <h3 className="font-bold text-lg">Madhav Excellence</h3>
                 <p className="text-xs text-blue-200">Where Knowledge Meets Excellence</p>
@@ -73,9 +76,14 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-3">
                 <Phone className="w-5 h-5 text-[#f97316] flex-shrink-0 mt-0.5" />
-                <a href="tel:+1234567890" className="hover:text-[#f97316] transition-colors">
-                  +1 (234) 567-890
-                </a>
+                <div className="space-y-1">
+                  <a href="tel:+919275545964" className="hover:text-[#f97316] transition-colors block">
+                    +91 92755 45964
+                  </a>
+                  <a href="tel:+918607448088" className="hover:text-[#f97316] transition-colors block">
+                    +91 86074 48088
+                  </a>
+                </div>
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-[#f97316] flex-shrink-0 mt-0.5" />

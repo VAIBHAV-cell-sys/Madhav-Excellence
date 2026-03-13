@@ -54,13 +54,13 @@ export const programs = [
 export const features = [
   {
     id: 1,
-    title: "Personalized Learning",
-    description: "Tailored teaching approach matching each student's pace and learning style",
+    title: "One-to-One Tutoring",
+    description: "Personalized individual sessions tailored to your child's unique learning needs",
     icon: "User"
   },
   {
     id: 2,
-    title: "Small Batch Size",
+    title: "Small Batch Size (4-5 Students)",
     description: "Limited students per class ensuring individual attention and better outcomes",
     icon: "Users"
   },

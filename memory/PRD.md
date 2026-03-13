@@ -312,3 +312,104 @@ All mock data is centralized in `/app/frontend/src/mockData.js` for easy backend
 **Last Updated**: Current Session
 **Status**: Phase 1 Complete (Frontend Mock)
 **Next Milestone**: Backend Development & Integration
+
+---
+
+## Updates - Session 2 (Current)
+
+### Changes Implemented:
+
+1. **Logo Styling** ✅
+   - Updated logo to circular format with white background
+   - Added double blue border (4px outer + 2px inner)
+   - Applied to both Navbar and Footer
+
+2. **Contact Information Updates** ✅
+   - Updated phone numbers:
+     - +91 92755 45964
+     - +91 86074 48088
+   - Updated email: geeksokgeeks@gmail.com
+   - Applied across Footer, FAQ, and all components
+
+3. **Batch Size Updates** ✅
+   - Changed from 6-8 students to 4-5 students
+   - Updated in About section, FAQ, and Why Choose section
+   - Added "One-to-One Tutoring" as first feature option
+
+4. **Backend Demo Booking Integration** ✅
+   - Created POST /api/demo-bookings endpoint
+   - MongoDB integration for storing bookings
+   - Email notification system (Gmail SMTP)
+   - Professional HTML email template
+   - Sends to: geeksokgeeks@gmail.com
+
+5. **Admin Dashboard** ✅ NEW
+   - URL: `/admin`
+   - Real-time dashboard showing all demo bookings
+   - Features:
+     - Statistics cards (Total, Pending, Contacted, Scheduled)
+     - Interactive table with all booking details
+     - Clickable phone numbers and emails
+     - Refresh button for latest data
+     - Status tracking (pending/contacted/scheduled/completed)
+     - Formatted timestamps
+   - No authentication required (can be added later)
+
+### Files Updated:
+- `/app/frontend/src/components/Navbar.jsx` - Logo styling
+- `/app/frontend/src/components/Footer.jsx` - Logo + contact info
+- `/app/frontend/src/components/FAQ.jsx` - Contact info + batch size
+- `/app/frontend/src/components/About.jsx` - Batch size stat
+- `/app/frontend/src/components/WhyChoose.jsx` - One-to-one tutoring
+- `/app/frontend/src/components/DemoBooking.jsx` - Backend integration
+- `/app/frontend/src/mockData.js` - Batch size + features
+- `/app/backend/server.py` - Demo booking API + email system
+- `/app/backend/.env` - Gmail credentials placeholders
+
+### Files Created:
+- `/app/frontend/src/components/AdminDashboard.jsx` - Admin panel
+- `/app/HOW_TO_GET_DEMO_BOOKINGS.md` - Complete guide
+- `/app/GMAIL_SETUP_INSTRUCTIONS.md` - Gmail setup steps
+- `/app/backend/GMAIL_SETUP_GUIDE.md` - Technical guide
+
+### Email Notification Status:
+⚠️ **PENDING USER ACTION**: Gmail App Password setup required
+- Backend configured to send emails to geeksokgeeks@gmail.com
+- Instructions provided in multiple guide files
+- Will work once GMAIL_APP_PASSWORD is set in .env
+
+### How to Get Demo Bookings:
+
+**Option 1: Admin Dashboard (Ready Now!)** ✅
+- Visit: `https://madhav-excellence.preview.emergentagent.com/admin`
+- View all bookings in real-time
+- Click to call/email parents directly
+
+**Option 2: Email Notifications (Setup Required)**
+- Follow instructions in `/app/HOW_TO_GET_DEMO_BOOKINGS.md`
+- Requires Gmail App Password (5 min setup)
+- Receive instant HTML email notifications
+
+### Testing Completed:
+✅ Logo displays correctly with circular styling
+✅ Contact numbers updated everywhere
+✅ Batch size shows 4-5 students
+✅ Demo form submits to backend successfully
+✅ Data saves to MongoDB
+✅ Admin dashboard displays all bookings
+✅ Phone/email links work correctly
+✅ Form validation working
+✅ Success notifications display
+
+### Known Limitations:
+- Email notifications require Gmail App Password setup (user action needed)
+- Admin dashboard has no authentication (publicly accessible at /admin)
+- Email sending is non-blocking (won't fail if credentials missing)
+
+### Next Priority Items:
+1. User to set up Gmail App Password for email notifications
+2. Consider adding basic auth for /admin page
+3. Add ability to update booking status from admin panel
+4. Export bookings to CSV feature
+5. WhatsApp integration for instant parent contact
+

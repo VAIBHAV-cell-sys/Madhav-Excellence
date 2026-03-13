@@ -65,7 +65,7 @@ const About = () => {
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#1e3a8a] hover:shadow-xl transition-shadow">
-              <div className="text-4xl font-bold text-[#1e3a8a] mb-2">6-8</div>
+              <div className="text-4xl font-bold text-[#1e3a8a] mb-2">4-5</div>
               <div className="text-gray-600 font-medium">Batch Size</div>
               <div className="text-sm text-gray-500 mt-2">Personalized attention</div>
             </div>

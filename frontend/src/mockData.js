@@ -148,7 +148,7 @@ export const faqs = [
   {
     id: 5,
     question: "What is the batch size for classes?",
-    answer: "We maintain small batch sizes of 6-8 students per class to ensure each student receives personalized attention and has ample opportunity to interact with the teacher."
+    answer: "We offer flexible learning options: One-to-One individual tutoring for personalized attention, and small group batches of 4-5 students to ensure each student receives focused guidance and has ample opportunity to interact with the teacher."
   },
   {
     id: 6,

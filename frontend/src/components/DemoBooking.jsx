@@ -75,7 +75,8 @@ const DemoBooking = () => {
             
             <div className="space-y-4 pt-4">
               {[
-                'One-on-one attention from expert teachers',
+                'One-on-one personalized tutoring available',
+                'Small batch classes (4-5 students only)',
                 'Customized learning plan for your child',
                 'No obligation - completely free demo',
                 'Available for all grades and subjects'

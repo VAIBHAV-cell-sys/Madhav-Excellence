@@ -11,12 +11,12 @@ const Footer = () => {
           {/* About Section */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="relative h-14 w-14 rounded-full bg-white border-4 border-[#f97316] shadow-md flex items-center justify-center p-1 flex-shrink-0">
+              <div className="relative h-14 w-14 rounded-full bg-white border-4 border-[#f97316] shadow-md flex items-center justify-center p-0.5 flex-shrink-0">
                 <div className="absolute inset-1 rounded-full border-2 border-[#f97316]"></div>
                 <img
-                  src="https://customer-assets.emergentagent.com/job_madhav-excellence/artifacts/kqbddvzo_Screenshot%202026-02-24%20at%2012.11.15%E2%80%AFPM.png"
+                  src="https://customer-assets.emergentagent.com/job_madhav-excellence/artifacts/jr8q039g_image.png"
                   alt="Madhav Excellence"
-                  className="h-10 w-10 object-contain relative z-10"
+                  className="h-full w-full object-cover rounded-full relative z-10"
                 />
               </div>
               <div>

@@ -12,10 +12,15 @@ import {
 } from './ui/select';
 import { curricula, subjects } from '../mockData';
 import { useToast } from '../hooks/use-toast';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, Loader2 } from 'lucide-react';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const DemoBooking = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     studentName: '',
     grade: '',
@@ -30,29 +35,44 @@ const DemoBooking = () => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
     
-    // Mock form submission
-    console.log('Demo booking request:', formData);
-    
-    // Show success toast
-    toast({
-      title: "Demo Class Booked Successfully! 🎉",
-      description: "Our team will contact you within 24 hours to schedule your free demo class.",
-      duration: 5000,
-    });
+    try {
+      // Submit to backend
+      const response = await axios.post(`${API}/demo-bookings`, formData);
+      
+      if (response.data.success) {
+        // Show success toast
+        toast({
+          title: "Demo Class Booked Successfully! 🎉",
+          description: response.data.message,
+          duration: 6000,
+        });
 
-    // Reset form
-    setFormData({
-      studentName: '',
-      grade: '',
-      curriculum: '',
-      subject: '',
-      parentName: '',
-      phone: '',
-      email: ''
-    });
+        // Reset form
+        setFormData({
+          studentName: '',
+          grade: '',
+          curriculum: '',
+          subject: '',
+          parentName: '',
+          phone: '',
+          email: ''
+        });
+      }
+    } catch (error) {
+      console.error('Demo booking error:', error);
+      toast({
+        title: "Booking Failed",
+        description: error.response?.data?.detail || "Something went wrong. Please try again or contact us directly.",
+        variant: "destructive",
+        duration: 5000,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -218,9 +238,17 @@ const DemoBooking = () => {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-lg py-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+                  disabled={isSubmitting}
+                  className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-lg py-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Book Free Demo Class
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                      Booking...
+                    </>
+                  ) : (
+                    'Book Free Demo Class'
+                  )}
                 </Button>
 
                 <p className="text-xs text-gray-500 text-center">

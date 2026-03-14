@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
-import { ChevronRight, Star } from 'lucide-react';
+import { ChevronRight, Star, GraduationCap } from 'lucide-react';
 import { heroImages } from '../mockData';
 
 const Hero = ({ onBookDemo, onExplorePrograms }) => {

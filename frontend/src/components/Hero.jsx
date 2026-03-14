@@ -21,7 +21,7 @@ const Hero = ({ onBookDemo, onExplorePrograms }) => {
           <div className="space-y-8 animate-fade-in">
             <div className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-blue-100">
               <Star className="w-4 h-4 text-[#f97316] fill-[#f97316]" />
-              <span className="text-sm font-medium text-gray-700">Trusted by 5000+ Students Worldwide</span>
+              <span className="text-sm font-medium text-gray-700">Trusted by Students Worldwide</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1e3a8a] leading-tight">
@@ -59,12 +59,12 @@ const Hero = ({ onBookDemo, onExplorePrograms }) => {
                 <div className="text-sm text-gray-600">Success Rate</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-[#1e3a8a]">5000+</div>
-                <div className="text-sm text-gray-600">Students Taught</div>
-              </div>
-              <div>
                 <div className="text-3xl font-bold text-[#1e3a8a]">15+</div>
                 <div className="text-sm text-gray-600">Countries</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-[#1e3a8a]">4-5</div>
+                <div className="text-sm text-gray-600">Batch Size</div>
               </div>
             </div>
           </div>
@@ -103,11 +103,11 @@ const Hero = ({ onBookDemo, onExplorePrograms }) => {
             <div className="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-[#1e3a8a] rounded-full flex items-center justify-center text-white font-bold text-lg">
-                  50+
+                  <GraduationCap className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="text-sm font-semibold text-gray-900">Expert Teachers</div>
-                  <div className="text-xs text-gray-600">Qualified Educators</div>
+                  <div className="text-xs text-gray-600">Quality Education</div>
                 </div>
               </div>
             </div>

@@ -47,21 +47,21 @@ const About = () => {
           {/* Right Content - Stats Cards */}
           <div className="grid grid-cols-2 gap-6">
             <div className="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#f97316] hover:shadow-xl transition-shadow">
-              <div className="text-4xl font-bold text-[#1e3a8a] mb-2">5000+</div>
-              <div className="text-gray-600 font-medium">Students Taught</div>
-              <div className="text-sm text-gray-500 mt-2">Across 15+ countries worldwide</div>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#1e3a8a] hover:shadow-xl transition-shadow">
               <div className="text-4xl font-bold text-[#1e3a8a] mb-2">98%</div>
               <div className="text-gray-600 font-medium">Success Rate</div>
               <div className="text-sm text-gray-500 mt-2">Student improvement guaranteed</div>
             </div>
 
+            <div className="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#1e3a8a] hover:shadow-xl transition-shadow">
+              <div className="text-4xl font-bold text-[#1e3a8a] mb-2">15+</div>
+              <div className="text-gray-600 font-medium">Countries Served</div>
+              <div className="text-sm text-gray-500 mt-2">Global reach and impact</div>
+            </div>
+
             <div className="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#f97316] hover:shadow-xl transition-shadow">
-              <div className="text-4xl font-bold text-[#1e3a8a] mb-2">50+</div>
-              <div className="text-gray-600 font-medium">Expert Teachers</div>
-              <div className="text-sm text-gray-500 mt-2">Highly qualified educators</div>
+              <div className="text-4xl font-bold text-[#1e3a8a] mb-2">1-on-1</div>
+              <div className="text-gray-600 font-medium">Personal Tutoring</div>
+              <div className="text-sm text-gray-500 mt-2">Individual attention available</div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#1e3a8a] hover:shadow-xl transition-shadow">

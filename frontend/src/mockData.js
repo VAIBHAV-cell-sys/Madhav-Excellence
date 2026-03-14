@@ -118,10 +118,10 @@ export const testimonials = [
 ];
 
 export const stats = [
-  { id: 1, number: "5000+", label: "Students Taught" },
-  { id: 2, number: "98%", label: "Success Rate" },
-  { id: 3, number: "50+", label: "Expert Teachers" },
-  { id: 4, number: "15+", label: "Countries Served" }
+  { id: 1, number: "98%", label: "Success Rate" },
+  { id: 2, number: "15+", label: "Countries Served" },
+  { id: 3, number: "1-on-1", label: "Personal Tutoring" },
+  { id: 4, number: "4-5", label: "Batch Size" }
 ];
 
 export const faqs = [

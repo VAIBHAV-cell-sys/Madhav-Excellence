@@ -93,25 +93,25 @@ export const features = [
 export const testimonials = [
   {
     id: 1,
-    name: "Priya Sharma",
-    grade: "Grade 10, CBSE",
-    text: "Madhav Excellence transformed my daughter's approach to learning. Her Math scores improved from 65% to 92% in just 6 months! The teachers are patient and explain concepts so clearly.",
+    name: "Mukesh Bisht",
+    grade: "Father of Annya and Arnav, Grade 9",
+    text: "Madhav Excellence teaches in an interesting way and helps every student understand the lessons well. Their hard work is really great.",
     rating: 5,
     image: "https://images.unsplash.com/photo-1577036421869-7c8d388d2123"
   },
   {
     id: 2,
-    name: "Rajesh Kumar",
-    grade: "Grade 8, IB",
-    text: "The personalized attention my son receives is remarkable. The Olympiad training has boosted his confidence tremendously. He recently won a medal at the district level!",
+    name: "Anuradha",
+    grade: "Mother of Digvijay, Class 7",
+    text: "Madhav Excellence is an excellent coaching centre. Since my son joined, I've noticed remarkable improvement in his academic performance. The teaching method is also very good. I'm truly satisfied with his progress.",
     rating: 5,
     image: "https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1"
   },
   {
     id: 3,
-    name: "Anita Desai",
-    grade: "Grade 6, ICSE",
-    text: "I'm amazed by the holistic approach. My daughter not only excels academically but also learns values through Gita sessions. The classical dance classes have improved her discipline.",
+    name: "Sagar",
+    grade: "Grade 12",
+    text: "Vaibhav Chawla's guidance has been instrumental in shaping my academic journey since 7th grade. His dedication to clarifying doubts, efficient teaching methods, and comprehensive approach have significantly improved my understanding of math and science. I wholeheartedly recommend Vaibhav Chawla classes for quality education. Thank you for your unwavering support.",
     rating: 5,
     image: "https://images.pexels.com/photos/1007066/pexels-photo-1007066.jpeg"
   }
